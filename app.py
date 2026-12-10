@@ -175,24 +175,17 @@ def main():
 
     page = f"""
     <style>
-    html, body, [data-testid="stAppViewContainer"], .stApp {{
-        height:100%;
+    html, body {{
+        height:100%; margin:0; padding:0;
         background:#08291f;
         color:#f4fff7;
     }}
     #MainMenu, footer, header, [data-testid="stToolbar"],
     [data-testid="stDecoration"], [data-testid="stStatusWidget"],
     [data-testid="stSidebar"] {{display:none !important;}}
-    .block-container {{
-        max-width:none !important;
-        width:100% !important;
-        height:100vh !important;
-        min-height:0 !important;
-        padding:clamp(10px,1.15vw,22px) !important;
-        overflow:hidden !important;
-    }}
+    body {{ width:100%; overflow:hidden; }}
     .dashboard {{
-        height:calc(100vh - 2.3vw);
+        height:960px;
         min-height:560px;
         display:grid;
         grid-template-rows:auto minmax(0,1fr) auto auto auto;
@@ -267,7 +260,7 @@ def main():
     .footerline {{font-size:clamp(10px,.68vw,13px);color:#b9d9c3;text-align:center;line-height:1.35;}}
     .forecast-unavailable {{color:#d6f3df;padding:12px;}}
     @media (max-height:800px) {{
-        .dashboard {{height:calc(100vh - 18px);gap:7px;}}
+        .dashboard {{height:960px;gap:7px;}}
         .panel {{padding:9px;gap:6px;}}
         .metric-card {{min-height:54px;padding:7px;}}
         .aqi-number {{font-size:clamp(48px,4.3vw,70px);}}
@@ -333,7 +326,9 @@ def main():
     """
     # Dedent the HTML so Streamlit parses it as HTML, not as a Markdown code block.
     page = textwrap.dedent(page).strip()
-    st.markdown(page, unsafe_allow_html=True)
+    # Render the complete dashboard as browser HTML in one iframe.
+    # This avoids Streamlit Markdown interpreting some nested HTML as code.
+    st.components.v1.html(page, height=980, scrolling=False)
 
     # Refresh the complete dashboard at the configured interval.
     st.components.v1.html(
