@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 import json
 from html import escape
+import textwrap
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -330,12 +331,14 @@ def main():
       </div>
     </div>
     """
-    # Remove Python-string indentation before Markdown parses the HTML.\n    # Indented HTML lines can be treated as code blocks by Streamlit.\n    page = "\\n".join(line.lstrip() for line in page.splitlines())\n    st.markdown(page, unsafe_allow_html=True)
+    # Dedent the HTML so Streamlit parses it as HTML, not as a Markdown code block.
+    page = textwrap.dedent(page).strip()
+    st.markdown(page, unsafe_allow_html=True)
 
     # Refresh the complete dashboard at the configured interval.
-    st.markdown(
-        f"<meta http-equiv='refresh' content='{refresh_minutes * 60}'>",
-        unsafe_allow_html=True,
+    st.components.v1.html(
+        f"<script>setTimeout(() => window.parent.location.reload(), {refresh_minutes * 60 * 1000});</script>",
+        height=0,
     )
 
 if __name__ == "__main__":

@@ -1,15 +1,7 @@
-MATHURA GREENCO LIVE ENVIRONMENT DISPLAY - DEPLOYMENT FILES
+Mathura GreenCo Live Environment Dashboard - V4
 
-Upload these three files to the ROOT of your GitHub repository:
-  1. app.py
-  2. config.json
-  3. requirements.txt
-
-Then deploy on https://share.streamlit.io/ using:
-  Repository: your GitHub repository
-  Branch: main
-  Main file path: app.py
-
-The config coordinates are approximate Mathura-area coordinates (27.49, 77.67).
-Confirm/update them to the terminal's approved coordinates before operational use.
-Air-quality values are Open-Meteo model estimates, not official CPCB/UPPCB station readings.
+Upload app.py, config.json and requirements.txt to the ROOT of your GitHub repository.
+In Streamlit Community Cloud, set the main file path to app.py and deploy.
+V4 fixes the malformed refresh/rendering block in V3 and dedents HTML before Streamlit parses it.
+The air-quality values are Open-Meteo model estimates, not official CPCB/UPPCB station readings.
+Confirm terminal coordinates and official station identity before operational use.
