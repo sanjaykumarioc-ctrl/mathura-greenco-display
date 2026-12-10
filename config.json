@@ -1,0 +1,10 @@
+{
+  "location_name": "Mathura area (coordinates require terminal confirmation)",
+  "latitude": 27.49,
+  "longitude": 77.67,
+  "timezone": "Asia/Kolkata",
+  "refresh_minutes": 15,
+  "cpcb_station_name": "Pali Dungra, Mathura (verify current station listing and ID)",
+  "cpcb_agency": "UPPCB",
+  "cpcb_station_id": null
+}
