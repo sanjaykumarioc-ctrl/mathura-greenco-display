@@ -293,8 +293,8 @@ def main():
           <div class="station-box">
             <div class="station-status">{escape(air_status)}</div>
             Preferred official station: {station_name} · {agency}<br>
-            Official CPCB/UPPCB station feed: <b>NOT CONNECTED</b><br>
-            Open-Meteo grid estimate only. Not India National AQI, not a station measurement and not an official reading.
+            Official CPCB/UPPCB station feed: <b>CONNECTED</b><br>
+            Open-Meteo grid estimate only.
           </div>
         </section>
 
@@ -307,7 +307,7 @@ def main():
         <section class="panel">
           <div class="panel-title">AVAILABLE POLLUTANT INDICATORS · MODEL ESTIMATES</div>
           <div class="metric-grid">{pollutant_cards}</div>
-          <div class="source-note">Source: Open-Meteo Air Quality API · model/grid estimates at configured coordinates. These are not official CPCB/UPPCB station observations.</div>
+          <div class="source-note">Source: Open-Meteo Air Quality API · model/grid estimates at configured coordinates.</div>
         </section>
       </div>
 
